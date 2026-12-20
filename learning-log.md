@@ -32,6 +32,10 @@
 
 **Unverified figure**: A number Claude extracted that the XBRL answer key can't check, usually because the company used its own custom tag. We report these separately instead of counting them as right or wrong.
 
+**Tool use**: Letting Claude call Python functions we wrote. Claude decides which function to call and with what numbers; Python does the work and sends the answer back. We use it so calculations are done by code, not estimated by the model.
+
+**Useful life**: How many years a company spreads the cost of an asset over (depreciation). Making servers "last" longer lowers yearly depreciation and raises reported profit without any change in cash, so a change is a red flag worth checking.
+
 **JSON / structured output**: JSON is a simple text format for data that code can read. We give Claude a fixed template (the fields we want), and the API makes sure the reply fits it exactly.
 
 **Free cash flow**: Cash left over after paying for new buildings and equipment. Here it's operating cash flow minus capex, the simple definition (Meta's own also subtracts finance lease payments).
@@ -59,3 +63,6 @@ Claude still read the year headings correctly and got 14 out of 14 right, for $0
 Microsoft: 12/12, plus 2 D&A figures XBRL can't check (custom tag; correct when checked by hand). JPMorgan: 14/14, including correctly saying "not reported" 6 times. About $0.05 each.
 
 **2026-12-20: Regression check passed.** Re-ran Meta and Amazon with the new prompt and code: 14/14 each, same numbers as before. All four companies now pass with the same code, for about $0.05 per company.
+
+**2026-12-20: Red-flag checks built.** `redflags.py` checks three flags: a change in server useful life (Claude reads every "useful life" paragraph from both 10-Ks), capex growing faster than revenue, and free cash flow falling while net income rose. The last two are calculated by Python functions that Claude calls as tools. JPMorgan gets "not applicable" for the two capex-based flags.
+Safety checks: Python confirms each quote appears word for word in the filing, and that the numbers Claude passed to the tools match the extracted figures. Broke: Microsoft's page footers ("Item 8") were overwriting the section labels; fixed by skipping bare footer lines.
