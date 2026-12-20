@@ -38,12 +38,25 @@ def useful_life_excerpts(filing: dict) -> list[dict]:
     lines = html_to_text(Path(filing["file"]).read_text(errors="ignore")).splitlines()
     year = "FY" + filing["period_end"][:4]
     excerpts, section = [], "start of filing"
-    for line in lines:
+    for i, line in enumerate(lines):
         if SECTION.match(line) and len(line) < 120:
             section = line
         elif re.search(r"useful li(fe|ves)", line, re.IGNORECASE):
-            excerpts.append({"source": f"{year} 10-K, {section}", "text": line})
+            excerpts.append({"source": f"{year} 10-K, {section}", "text": rejoin_page_break(line, lines[i + 1:i + 6])})
     return excerpts
+
+
+def rejoin_page_break(paragraph: str, following: list[str]) -> str:
+    """A paragraph cut by a page break stops mid-sentence; skip the page number and header lines and add the rest."""
+    if " | " in paragraph:
+        return paragraph  # a table row, not a sentence
+    for line in following:
+        if paragraph.rstrip().endswith((".", ":", ";", ".”", '."', ")")):
+            break
+        if re.fullmatch(r"\d{1,3}|table of contents|.{0,40}(inc\.|corporation|& co\.).{0,30}", line, re.IGNORECASE):
+            continue  # page number, "Table of Contents", or the company-name page header
+        paragraph += " " + line
+    return paragraph
 
 
 class LifeChange(BaseModel):
@@ -199,7 +212,7 @@ def main():
         if life.changed:
             for c in life.changes:
                 rows.append({"company": ticker, "flag": "Server useful-life change", "triggered": "yes",
-                             "numbers": f"{c.old_useful_life or '?'} -> {c.new_useful_life}, effective {c.effective_date or '?'}"
+                             "numbers": f"{c.old_useful_life or 'old life not stated'} -> {c.new_useful_life}, effective {c.effective_date or '?'}"
                                         + (f"; impact: {c.disclosed_profit_impact}" if c.disclosed_profit_impact else "; impact not disclosed"),
                              "quote": c.quote, "source": c.source, "quote_found": quote_found(c.quote, excerpts)})
         else:
