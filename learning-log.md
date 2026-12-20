@@ -57,3 +57,5 @@ Claude still read the year headings correctly and got 14 out of 14 right, for $0
 
 **2026-12-20: Added Microsoft and JPMorgan.** Microsoft's headings have no "Consolidated", and its HTML split each table row over many lines; JPMorgan is a bank with no operating income or capex. Fixed the heading finder and text conversion, let Claude answer "not reported", and made `download.py` read older filing pages (JPMorgan's 2024 10-K was missing).
 Microsoft: 12/12, plus 2 D&A figures XBRL can't check (custom tag; correct when checked by hand). JPMorgan: 14/14, including correctly saying "not reported" 6 times. About $0.05 each.
+
+**2026-12-20: Regression check passed.** Re-ran Meta and Amazon with the new prompt and code: 14/14 each, same numbers as before. All four companies now pass with the same code, for about $0.05 per company.
