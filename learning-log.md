@@ -1,9 +1,40 @@
-# Learning Log
+# Project Notes
 
-Notes on what I learn while building this project.
+## Glossary
 
-## 2026-12-20: Project setup
-- Created a Python virtual environment (`.venv`) to keep this project's packages separate from the rest of the system.
-- Stored the API key in `.env`, which `.gitignore` keeps out of Git.
-- Installed `anthropic` (the Claude API client) and `python-dotenv` (loads `.env` into environment variables).
-- Initialised a Git repository and made the first commit.
+**API**: A way for one program to talk to another over the internet. Our scripts use Anthropic's API to send text to Claude and get answers back.
+
+**API key**: A secret password that tells Anthropic the requests come from your account, so they can be billed to you. Anyone who has it can spend your credits, so it must stay private.
+
+**.env**: A file holding secrets and settings (your API key, your SEC contact email). Scripts load it with `python-dotenv`, so secrets never go into the code itself.
+
+**.gitignore**: A list of files Git should never save. It keeps `.env`, `.venv/` and the downloaded `data/` folder out of your commits.
+
+**Virtual environment (.venv)**: A private folder of Python packages just for this project. It stops this project's packages clashing with other projects on your Mac.
+
+**Sandbox**: A safety fence around the commands Claude Code runs. It limits which files and websites they can touch, which is why some steps fail when Claude runs them.
+
+**The ! command**: Typing `! <command>` at the Claude Code prompt runs it yourself, outside the sandbox. We use it when the sandbox blocks something, like downloads, API calls or Git commits.
+
+**Git commit**: A saved snapshot of the project's files with a short message. You can always look back at a commit or return to it.
+
+**Tokens**: The small chunks of text (roughly ¾ of a word) that the API counts and charges for. Opus 5.5 costs $4 per million tokens in and $20 per million out.
+
+**SEC EDGAR**: The US government database of company filings. It's free, but every request must include a contact email (the "User-Agent").
+
+**10-K**: A company's annual report to the SEC, including its income statement and cash flow statement.
+
+**XBRL**: Tags inside filings that label each number in a machine-readable way. We use SEC's XBRL "company facts" as the answer key to check Claude's extraction.
+
+## Progress
+
+**2026-12-20: Project setup.** Created `.venv`, `.env`, `.gitignore`, `requirements.txt`, `CLAUDE.md` and this file, then installed `anthropic` and `python-dotenv`.
+Broke: pip couldn't download because the sandbox blocks macOS's certificate check. Fixed by telling pip to use its own certificate list (`--use-deprecated=legacy-certs`).
+Broke: the sandbox wouldn't let Claude create the Git repository. Fixed by running `git init` and the first commit yourself with `!`.
+
+**2026-12-20: First API call.** `test_claude.py` loads the key from `.env`, sends "Hello" to Claude Opus 5.5 and prints the reply. It used 11 tokens in and 13 out.
+Broke: the call failed inside the sandbox (same certificate block). Fixed by running the script yourself with `!`, and it worked first time.
+Then removed the automatic fallback, so every call uses Opus 5.5 only.
+
+**2026-12-20: First extraction version written (not yet run).** `download.py` fetches Meta's last two 10-Ks and its XBRL facts. `extract.py` sends only the two statements to Claude, gets the figures back as JSON with sources, then scores them against XBRL and prints the cost.
+Broke: a privacy guard stopped Claude writing your email into `.env`. Fixed by giving you a `!` command to add it yourself.

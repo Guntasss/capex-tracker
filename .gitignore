@@ -13,3 +13,6 @@ __pycache__/
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Downloaded SEC data and run results
+data/

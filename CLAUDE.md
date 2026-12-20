@@ -18,5 +18,5 @@ Put the API key in `.env` as `ANTHROPIC_API_KEY=...`.
 ## Conventions
 - Never commit `.env` or print the API key.
 - Add every new dependency to `requirements.txt`.
-- Record what was learned in `learning-log.md` as the project grows.
+- Update `learning-log.md` after every step that matters, without being asked. It has two sections: **Glossary** (new terms, 2–3 lines each) and **Progress** (what was done, what broke, how it was fixed). Keep entries short and in plain English.
 - The owner is learning as they build, so explain changes in plain language.
