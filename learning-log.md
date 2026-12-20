@@ -69,3 +69,4 @@ Safety checks: Python confirms each quote appears word for word in the filing, a
 
 **2026-12-20: First red-flag run, and a page-break bug.** Capex grew faster than revenue at Meta, Amazon and Microsoft; free cash flow fell while net income rose at Amazon and Microsoft. Meta extended server lives to 5.5 years (+$2.59B net income in 2025); Amazon went 5→6 years in 2024, then 6→5 for some servers in 2025. All 5 quotes were found word for word. Cost $0.16.
 Broke: Amazon's 2024 profit impact showed as "not disclosed" because a page break split the paragraph, and the half with the numbers wasn't sent to Claude. Fixed by rejoining paragraphs across page breaks. Lesson: when Claude seems wrong, check what text it was actually given.
+Re-run after the fix: Amazon's 2024 impact now shows correctly (−$3.2B depreciation, +$2.5B net income); everything else unchanged. Cost $0.16.
