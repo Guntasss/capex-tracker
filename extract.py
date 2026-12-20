@@ -46,23 +46,28 @@ def html_to_text(html: str) -> str:
     return "\n".join(line for line in lines if line)
 
 
-def find_statement(text: str, heading: str, end_pattern: str) -> str:
-    """The heading also appears in the table of contents, so pick the occurrence followed by the most numbers."""
-    starts = [m.start() for m in re.finditer(heading, text)]
+STATEMENT_HEADINGS = r"CONSOLIDATED (STATEMENTS? OF [A-Z ]+|BALANCE SHEETS)|NOTES TO CONSOLIDATED"
+
+
+def find_statement(text: str, heading: str) -> str:
+    """Cut one statement out of the filing text, from its heading to the next statement's heading.
+    The heading also appears in the table of contents, so pick the occurrence followed by the most numbers."""
+    starts = [m for m in re.finditer(heading, text)]
     if not starts:
-        sys.exit(f"Couldn't find '{heading}' in the filing.")
-    start = max(starts, key=lambda s: len(re.findall(r"\d{1,3},\d{3}", text[s:s + 5000])))
-    end = re.search(end_pattern, text[start + len(heading):])
-    stop = start + len(heading) + end.start() if end else start + 15000
-    return text[start:min(stop, start + 15000)]
+        sys.exit(f"Couldn't find a heading matching '{heading}' in the filing.")
+    start = max(starts, key=lambda m: len(re.findall(r"\d{1,3},\d{3}", text[m.start():m.start() + 5000])))
+    # Stop at the next different statement heading (a "(Continued)" page repeats the same heading, so skip it).
+    for nxt in re.finditer(STATEMENT_HEADINGS, text[start.end():]):
+        if nxt.group(0).strip() != start.group(0).strip():
+            return text[start.start():start.end() + min(nxt.start(), 15000)]
+    return text[start.start():start.start() + 15000]
 
 
 def statements_for(filing_path: str) -> str:
     text = html_to_text(Path(filing_path).read_text(errors="ignore"))
-    income = find_statement(text, "CONSOLIDATED STATEMENTS OF INCOME",
-                            r"CONSOLIDATED (STATEMENTS OF (?!INCOME)|BALANCE SHEETS)")
-    cash_flow = find_statement(text, "CONSOLIDATED STATEMENTS OF CASH FLOWS",
-                               r"CONSOLIDATED (STATEMENTS OF (?!CASH FLOWS)|BALANCE SHEETS)|NOTES TO CONSOLIDATED")
+    # Companies name the income statement differently: "...OF INCOME", "...OF OPERATIONS", "...OF EARNINGS".
+    income = find_statement(text, r"CONSOLIDATED STATEMENTS? OF (INCOME|OPERATIONS|EARNINGS)\b")
+    cash_flow = find_statement(text, r"CONSOLIDATED STATEMENTS? OF CASH FLOWS")
     return f"=== INCOME STATEMENT ===\n{income}\n\n=== CASH FLOW STATEMENT ===\n{cash_flow}"
 
 
@@ -136,9 +141,12 @@ def xbrl_value(facts: dict, concepts: list[str], accession: str, period_end: str
 # ---------- Run ----------
 
 def main():
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python extract.py TICKER   (run download.py TICKER first)")
+    ticker = sys.argv[1].upper()
     load_dotenv()
-    filings = json.loads((DATA / "filings.json").read_text())
-    facts = json.loads((DATA / "companyfacts.json").read_text())
+    filings = json.loads((DATA / f"{ticker}-filings.json").read_text())
+    facts = json.loads((DATA / f"{ticker}-companyfacts.json").read_text())
     client = anthropic.Anthropic()
 
     matches, total = 0, 0
@@ -146,7 +154,7 @@ def main():
     results = []
 
     for filing in filings:
-        print(f"\n10-K for fiscal year ending {filing['period_end']}")
+        print(f"\n{ticker} 10-K for fiscal year ending {filing['period_end']}")
         extraction, usage = extract(client, statements_for(filing["file"]))
         tokens["input"] += usage.input_tokens
         tokens["output"] += usage.output_tokens
@@ -172,12 +180,12 @@ def main():
 
         results.append({"filing": filing, "extraction": extraction.model_dump()})
 
-    (DATA / "results.json").write_text(json.dumps(results, indent=2))
+    (DATA / f"{ticker}-results.json").write_text(json.dumps(results, indent=2))
 
     cost = sum(tokens[k] / 1_000_000 * PRICE_PER_MTOK[k] for k in tokens)
     print(f"\nAccuracy: {matches}/{total} = {100 * matches / total:.1f}%" if total else "\nNothing to compare.")
     print(f"API cost: ${cost:.4f} ({tokens['input']:,} input + {tokens['output']:,} output tokens)")
-    print(f"Full JSON with sources saved to {DATA / 'results.json'}")
+    print(f"Full JSON with sources saved to {DATA / f'{ticker}-results.json'}")
 
 
 if __name__ == "__main__":
