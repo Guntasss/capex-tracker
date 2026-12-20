@@ -204,6 +204,7 @@ def main():
         print(f"Unverified (no XBRL value to compare): {unverified}")
     print(f"API cost: ${cost:.4f} ({tokens['input']:,} input + {tokens['output']:,} output tokens)")
     print(f"Full JSON with sources saved to {DATA / f'{ticker}-results.json'}")
+    (DATA / f"{ticker}-cost.json").write_text(json.dumps({"usd": round(cost, 4), **tokens}))  # for the app
 
 
 if __name__ == "__main__":

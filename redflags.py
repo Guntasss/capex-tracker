@@ -271,8 +271,9 @@ def main():
             print(f"\n{n}. {r['company']}, {r['source']} ({found})\n   \"{r['quote']}\"\n   Claude's reading: {r['numbers']}")
     print("\n(The capex and cash flags use the figures from extract.py, which were already checked against XBRL.)")
 
-    (DATA / "redflags.json").write_text(json.dumps({"table": rows, "details": report}, indent=2))
     cost = sum(tokens[k] / 1_000_000 * PRICE_PER_MTOK[k] for k in tokens)
+    (DATA / "redflags.json").write_text(json.dumps({"table": rows, "details": report,
+                                                    "cost": {"usd": round(cost, 4), **tokens}}, indent=2))
     print(f"\nAPI cost: ${cost:.4f} ({tokens['input']:,} input + {tokens['output']:,} output tokens)")
     print(f"Saved to {DATA / 'redflags.json'}")
 
