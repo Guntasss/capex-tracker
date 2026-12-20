@@ -91,3 +91,6 @@ Tested by copying only the files Git would publish into a separate folder and ru
 
 **2026-12-20: Polished the app for recruiters.** Renamed it "AI Capex Tracker". The Overview now opens with the key finding (capex grew about 4–5x as fast as revenue at Meta, Amazon and Microsoft), a bar chart, the stat tiles, a red-flag grid and a short "How it works" with limitations. Test cases became a table with one "What broke" box. Added a footer, a plain blue theme, and hid the Deploy and Rerun buttons from viewers.
 The chart reads the growth rates the Python tool already calculated, so no numbers are retyped. Also told Git to ignore exported Claude Code chats, which contain the whole conversation.
+
+**2026-12-20: Published on GitHub.** Installed the GitHub CLI (`gh`), logged in, and pushed all 12 commits to a public repo: github.com/Guntasss/capex-tracker. Before pushing, rewrote every commit to use a GitHub "noreply" email instead of a personal one, and checked none was left; that's only safe before anything is public.
+`gh` warned that Git 2.39 can't mark its login token as short-lived; if a later push fails with a login error, run `gh auth refresh` (or update Git with Homebrew).
