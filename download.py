@@ -13,6 +13,8 @@ from dotenv import load_dotenv
 COMPANIES = {  # ticker -> SEC's company ID (CIK)
     "META": "0001326801",
     "AMZN": "0001018724",
+    "MSFT": "0000789019",
+    "JPM": "0000019617",
 }
 DATA = Path("data")
 
@@ -38,25 +40,34 @@ def fetch(url: str) -> bytes:
 DATA.mkdir(exist_ok=True)
 
 # 1. The company's filing history, to find the latest 10-Ks.
+#    Companies that file a lot (like banks) have older filings in extra pages, so read those until we have two.
 submissions = json.loads(fetch(f"https://data.sec.gov/submissions/CIK{CIK}.json"))
-recent = submissions["filings"]["recent"]
-tenks = [i for i, form in enumerate(recent["form"]) if form == "10-K"][:2]
+pages = [submissions["filings"]["recent"]]
+older = [f["name"] for f in submissions["filings"].get("files", [])]
+
+tenks = []
+while True:
+    page = pages.pop(0)
+    tenks += [{key: page[key][i] for key in ("accessionNumber", "primaryDocument", "reportDate", "filingDate")}
+              for i, form in enumerate(page["form"]) if form == "10-K"]
+    if len(tenks) >= 2 or not older:
+        break
+    pages.append(json.loads(fetch(f"https://data.sec.gov/submissions/{older.pop(0)}")))
 
 filings = []
-for i in tenks:
-    accession = recent["accessionNumber"][i]
-    doc = recent["primaryDocument"][i]
-    url = f"https://www.sec.gov/Archives/edgar/data/{int(CIK)}/{accession.replace('-', '')}/{doc}"
-    path = DATA / f"{TICKER}-10k-{recent['reportDate'][i]}.htm"
+for tenk in tenks[:2]:
+    accession = tenk["accessionNumber"]
+    url = f"https://www.sec.gov/Archives/edgar/data/{int(CIK)}/{accession.replace('-', '')}/{tenk['primaryDocument']}"
+    path = DATA / f"{TICKER}-10k-{tenk['reportDate']}.htm"
     path.write_bytes(fetch(url))
     filings.append({
         "accession": accession,
-        "period_end": recent["reportDate"][i],
-        "filed": recent["filingDate"][i],
+        "period_end": tenk["reportDate"],
+        "filed": tenk["filingDate"],
         "url": url,
         "file": str(path),
     })
-    print(f"Saved 10-K for period ending {recent['reportDate'][i]} -> {path}")
+    print(f"Saved 10-K for period ending {tenk['reportDate']} -> {path}")
 
 (DATA / f"{TICKER}-filings.json").write_text(json.dumps(filings, indent=2))
 

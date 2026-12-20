@@ -28,6 +28,10 @@
 
 **Ticker and CIK**: A ticker is a company's short stock-market name (AMZN). The CIK is SEC's own ID number for the company, which EDGAR uses to find its filings.
 
+**Regression check**: Re-running an old test after a change, to make sure the change didn't break what already worked. We re-check Meta's and Amazon's statement cut-outs after each change to the finder.
+
+**Unverified figure**: A number Claude extracted that the XBRL answer key can't check, usually because the company used its own custom tag. We report these separately instead of counting them as right or wrong.
+
 **JSON / structured output**: JSON is a simple text format for data that code can read. We give Claude a fixed template (the fields we want), and the API makes sure the reply fits it exactly.
 
 **Free cash flow**: Cash left over after paying for new buildings and equipment. Here it's operating cash flow minus capex, the simple definition (Meta's own also subtracts finance lease payments).
@@ -50,3 +54,6 @@ The run cost $0.046 (6,772 tokens in, 936 out). Nothing broke; we checked the st
 
 **2026-12-20: Added Amazon as a harder test.** The scripts now take a ticker (`python extract.py AMZN`), and the statement finder also accepts "STATEMENTS OF OPERATIONS" headings. Amazon lists the oldest year first and uses long, unusual labels.
 Claude still read the year headings correctly and got 14 out of 14 right, for $0.045. Nothing broke, and Meta's statement cut-outs were re-checked to make sure the change didn't affect them.
+
+**2026-12-20: Added Microsoft and JPMorgan.** Microsoft's headings have no "Consolidated", and its HTML split each table row over many lines; JPMorgan is a bank with no operating income or capex. Fixed the heading finder and text conversion, let Claude answer "not reported", and made `download.py` read older filing pages (JPMorgan's 2024 10-K was missing).
+Microsoft: 12/12, plus 2 D&A figures XBRL can't check (custom tag; correct when checked by hand). JPMorgan: 14/14, including correctly saying "not reported" 6 times. About $0.05 each.
