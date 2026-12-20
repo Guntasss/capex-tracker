@@ -1,7 +1,20 @@
-# Keep the app private to this Mac and stop Streamlit sending usage statistics.
+# Don't send Streamlit usage statistics. (To keep the app private to this Mac when running it locally,
+# start it with --server.address localhost; that isn't set here because Streamlit Cloud needs to reach the app.)
 [server]
-address = "localhost"
 headless = true
 
 [browser]
 gatherUsageStats = false
+
+# Hide Rerun, Clear cache and the Deploy button from viewers.
+[client]
+toolbarMode = "viewer"
+
+# Plain light theme: one muted blue accent, system sans-serif font.
+[theme]
+base = "light"
+primaryColor = "#2F5D8A"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F8"
+textColor = "#1F2933"
+font = "sans-serif"

@@ -1,0 +1,126 @@
+[
+  {
+    "filing": {
+      "accession": "0001628280-26-008131",
+      "period_end": "2025-12-31",
+      "filed": "2026-02-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/jpm-20251231.htm",
+      "file": "data/JPM-10k-2025-12-31.htm"
+    },
+    "extraction": {
+      "fiscal_year_end": "December 31, 2025",
+      "revenue": {
+        "value_usd_millions": 182447.0,
+        "statement": "Income Statement",
+        "line_item": "Total net revenue",
+        "period": "2025"
+      },
+      "operating_income": {
+        "value_usd_millions": null,
+        "statement": "Not reported",
+        "line_item": "No operating income line reported in the income statement",
+        "period": "2025"
+      },
+      "net_income": {
+        "value_usd_millions": 57048.0,
+        "statement": "Income Statement",
+        "line_item": "Net income",
+        "period": "2025"
+      },
+      "capital_expenditure": {
+        "value_usd_millions": null,
+        "statement": "Not reported",
+        "line_item": "No purchases of property and equipment line in investing activities",
+        "period": "2025"
+      },
+      "depreciation_and_amortization": {
+        "value_usd_millions": 8821.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Depreciation and amortization",
+        "period": "2025"
+      },
+      "operating_cash_flow": {
+        "value_usd_millions": -147782.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Net cash (used in)/provided by operating activities",
+        "period": "2025"
+      },
+      "free_cash_flow": {
+        "value_usd_millions": null,
+        "statement": "Not reported",
+        "line_item": "Capital expenditure not reported, so free cash flow cannot be computed",
+        "period": "2025"
+      }
+    },
+    "xbrl_usd": {
+      "revenue": 182447000000,
+      "operating_income": null,
+      "net_income": 57048000000,
+      "capital_expenditure": null,
+      "depreciation_and_amortization": 8821000000,
+      "operating_cash_flow": -147782000000
+    }
+  },
+  {
+    "filing": {
+      "accession": "0000019617-25-000270",
+      "period_end": "2024-12-31",
+      "filed": "2025-02-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm",
+      "file": "data/JPM-10k-2024-12-31.htm"
+    },
+    "extraction": {
+      "fiscal_year_end": "December 31, 2024",
+      "revenue": {
+        "value_usd_millions": 177556.0,
+        "statement": "Income Statement",
+        "line_item": "Total net revenue",
+        "period": "2024"
+      },
+      "operating_income": {
+        "value_usd_millions": null,
+        "statement": "Not reported",
+        "line_item": "No operating income line; only income before income tax expense is reported",
+        "period": "2024"
+      },
+      "net_income": {
+        "value_usd_millions": 58471.0,
+        "statement": "Income Statement",
+        "line_item": "Net income",
+        "period": "2024"
+      },
+      "capital_expenditure": {
+        "value_usd_millions": null,
+        "statement": "Not reported",
+        "line_item": "No purchases of property and equipment line in investing activities",
+        "period": "2024"
+      },
+      "depreciation_and_amortization": {
+        "value_usd_millions": 7938.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Depreciation and amortization",
+        "period": "2024"
+      },
+      "operating_cash_flow": {
+        "value_usd_millions": -42012.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Net cash (used in)/provided by operating activities",
+        "period": "2024"
+      },
+      "free_cash_flow": {
+        "value_usd_millions": null,
+        "statement": "Not reported",
+        "line_item": "Capital expenditure not reported, so free cash flow cannot be computed",
+        "period": "2024"
+      }
+    },
+    "xbrl_usd": {
+      "revenue": 177556000000,
+      "operating_income": null,
+      "net_income": 58471000000,
+      "capital_expenditure": null,
+      "depreciation_and_amortization": 7938000000,
+      "operating_cash_flow": -42012000000
+    }
+  }
+]

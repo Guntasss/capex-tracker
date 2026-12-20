@@ -1,0 +1,128 @@
+[
+  {
+    "filing": {
+      "accession": "0001193125-26-323660",
+      "period_end": "2026-06-30",
+      "filed": "2026-07-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+      "file": "data/MSFT-10k-2026-06-30.htm"
+    },
+    "extraction": {
+      "fiscal_year_end": "June 30, 2026",
+      "revenue": {
+        "value_usd_millions": 331839.0,
+        "statement": "Income Statement",
+        "line_item": "Total revenue",
+        "period": "Year Ended June 30, 2026"
+      },
+      "operating_income": {
+        "value_usd_millions": 155237.0,
+        "statement": "Income Statement",
+        "line_item": "Operating income",
+        "period": "Year Ended June 30, 2026"
+      },
+      "net_income": {
+        "value_usd_millions": 133749.0,
+        "statement": "Income Statement",
+        "line_item": "Net income",
+        "period": "Year Ended June 30, 2026"
+      },
+      "capital_expenditure": {
+        "value_usd_millions": 115948.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Additions to property and equipment",
+        "period": "Year Ended June 30, 2026"
+      },
+      "depreciation_and_amortization": {
+        "value_usd_millions": 38534.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Depreciation, amortization, and other",
+        "period": "Year Ended June 30, 2026"
+      },
+      "operating_cash_flow": {
+        "value_usd_millions": 182935.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Net cash from operations",
+        "period": "Year Ended June 30, 2026"
+      },
+      "free_cash_flow": {
+        "value_usd_millions": 66987.0,
+        "statement": "Computed",
+        "line_item": "Net cash from operations - Additions to property and equipment = 182,935 - 115,948",
+        "period": "Year Ended June 30, 2026"
+      }
+    },
+    "xbrl_usd": {
+      "revenue": 331839000000,
+      "operating_income": 155237000000,
+      "net_income": 133749000000,
+      "capital_expenditure": 115948000000,
+      "depreciation_and_amortization": null,
+      "operating_cash_flow": 182935000000,
+      "free_cash_flow": 66987000000
+    }
+  },
+  {
+    "filing": {
+      "accession": "0000950170-25-100235",
+      "period_end": "2025-06-30",
+      "filed": "2025-07-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+      "file": "data/MSFT-10k-2025-06-30.htm"
+    },
+    "extraction": {
+      "fiscal_year_end": "June 30, 2025",
+      "revenue": {
+        "value_usd_millions": 281724.0,
+        "statement": "Income Statement",
+        "line_item": "Total revenue",
+        "period": "Year Ended June 30, 2025"
+      },
+      "operating_income": {
+        "value_usd_millions": 128528.0,
+        "statement": "Income Statement",
+        "line_item": "Operating income",
+        "period": "Year Ended June 30, 2025"
+      },
+      "net_income": {
+        "value_usd_millions": 101832.0,
+        "statement": "Income Statement",
+        "line_item": "Net income",
+        "period": "Year Ended June 30, 2025"
+      },
+      "capital_expenditure": {
+        "value_usd_millions": 64551.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Additions to property and equipment",
+        "period": "Year Ended June 30, 2025"
+      },
+      "depreciation_and_amortization": {
+        "value_usd_millions": 34153.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Depreciation, amortization, and other",
+        "period": "Year Ended June 30, 2025"
+      },
+      "operating_cash_flow": {
+        "value_usd_millions": 136162.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Net cash from operations",
+        "period": "Year Ended June 30, 2025"
+      },
+      "free_cash_flow": {
+        "value_usd_millions": 71611.0,
+        "statement": "Computed",
+        "line_item": "Net cash from operations - Additions to property and equipment = 136,162 - 64,551",
+        "period": "Year Ended June 30, 2025"
+      }
+    },
+    "xbrl_usd": {
+      "revenue": 281724000000,
+      "operating_income": 128528000000,
+      "net_income": 101832000000,
+      "capital_expenditure": 64551000000,
+      "depreciation_and_amortization": null,
+      "operating_cash_flow": 136162000000,
+      "free_cash_flow": 71611000000
+    }
+  }
+]

@@ -1,0 +1,379 @@
+{
+  "table": [
+    {
+      "company": "META",
+      "flag": "Server useful-life change",
+      "triggered": "yes",
+      "numbers": "old life not stated -> 5.5 years, effective January 1, 2025; impact: reduction in depreciation expense of $2.92 billion and an increase in net income of $2.59 billion, or $1.00 per diluted share, for the year ended December 31, 2025",
+      "quote": "Based on the servers and network assets placed in service as of December 31, 2024, the financial impact of this change in estimate included a reduction in depreciation expense of $2.92 billion and an increase in net income of $2.59 billion, or $1.00 per diluted share, for the year ended December 31, 2025.",
+      "source": "FY2025 10-K, Note 1. Summary of Significant Accounting Policies",
+      "quote_found": true
+    },
+    {
+      "company": "META",
+      "flag": "Capex grew faster than revenue",
+      "triggered": "yes",
+      "numbers": "capex +87.1% vs revenue +22.2%",
+      "quote": "Purchases of property and equipment: 69,691 (FY2025) vs 37,256 (FY2024); Revenue: 200,966 vs 164,501",
+      "source": "FY2025 and FY2024 10-K statements",
+      "quote_found": null
+    },
+    {
+      "company": "META",
+      "flag": "FCF fell while net income rose",
+      "triggered": "no",
+      "numbers": "FCF -7,963 vs net income -1,902 ($M)",
+      "quote": "Free cash flow (OCF - capex): 46,109 (FY2025) vs 54,072 (FY2024); Net income: 60,458 vs 62,360",
+      "source": "FY2025 and FY2024 10-K statements",
+      "quote_found": null
+    },
+    {
+      "company": "AMZN",
+      "flag": "Server useful-life change",
+      "triggered": "yes",
+      "numbers": "six years -> five years, effective January 1, 2025; impact: increase in depreciation and amortization expense of $1.4 billion and a reduction in net income of $1.0 billion, or $0.10 per basic share and $0.10 per diluted share",
+      "quote": "Effective January 1, 2025 we changed our estimate of the useful lives of a subset of our servers and networking equipment from six years to five years.",
+      "source": "FY2025 10-K, Note 1 \u2014 DESCRIPTION OF BUSINESS, ACCOUNTING POLICIES, AND SUPPLEMENTAL DISCLOSURES",
+      "quote_found": true
+    },
+    {
+      "company": "AMZN",
+      "flag": "Server useful-life change",
+      "triggered": "yes",
+      "numbers": "five years -> six years, effective January 1, 2024; impact: reduction in depreciation and amortization expense of $3.2 billion and a benefit to net income of $2.5 billion, or $0.23 per basic share and $0.23 per diluted share",
+      "quote": "We had previously increased the useful life of our servers from five years to six years effective January 1, 2024.",
+      "source": "FY2024 10-K, Note 1 \u2014 DESCRIPTION OF BUSINESS, ACCOUNTING POLICIES, AND SUPPLEMENTAL DISCLOSURES",
+      "quote_found": true
+    },
+    {
+      "company": "AMZN",
+      "flag": "Capex grew faster than revenue",
+      "triggered": "yes",
+      "numbers": "capex +58.8% vs revenue +12.4%",
+      "quote": "Purchases of property and equipment: 131,819 (FY2025) vs 82,999 (FY2024); Total net sales: 716,924 vs 637,959",
+      "source": "FY2025 and FY2024 10-K statements",
+      "quote_found": null
+    },
+    {
+      "company": "AMZN",
+      "flag": "FCF fell while net income rose",
+      "triggered": "yes",
+      "numbers": "FCF -25,183 vs net income +18,422 ($M)",
+      "quote": "Free cash flow (OCF - capex): 7,695 (FY2025) vs 32,878 (FY2024); Net income: 77,670 vs 59,248",
+      "source": "FY2025 and FY2024 10-K statements",
+      "quote_found": null
+    },
+    {
+      "company": "MSFT",
+      "flag": "Server useful-life change",
+      "triggered": "no",
+      "numbers": "-",
+      "quote": "The estimated useful lives of our property and equipment are generally as follows: software developed or acquired for internal use, three years; servers and network equipment, two to six years; buildings and improvements, five to 15 years; leasehold improvements, three to 15 years; and furniture and equipment, one to 10 years.",
+      "source": "FY2026 10-K, NOTE 1 \u2014 ACCOUNTING POLICIES",
+      "quote_found": true
+    },
+    {
+      "company": "MSFT",
+      "flag": "Capex grew faster than revenue",
+      "triggered": "yes",
+      "numbers": "capex +79.6% vs revenue +17.8%",
+      "quote": "Additions to property and equipment: 115,948 (FY2026) vs 64,551 (FY2025); Total revenue: 331,839 vs 281,724",
+      "source": "FY2026 and FY2025 10-K statements",
+      "quote_found": null
+    },
+    {
+      "company": "MSFT",
+      "flag": "FCF fell while net income rose",
+      "triggered": "yes",
+      "numbers": "FCF -4,624 vs net income +31,917 ($M)",
+      "quote": "Free cash flow (OCF - capex): 66,987 (FY2026) vs 71,611 (FY2025); Net income: 133,749 vs 101,832",
+      "source": "FY2026 and FY2025 10-K statements",
+      "quote_found": null
+    },
+    {
+      "company": "JPM",
+      "flag": "Server useful-life change",
+      "triggered": "no",
+      "numbers": "-",
+      "quote": "The estimated useful lives range from 10 to 50 years for buildings and leasehold improvements, and 3 to 10 years for internal-use software and furniture and equipment.",
+      "source": "FY2025 10-K, Note 16 \u2013 Premises and equipment",
+      "quote_found": true
+    },
+    {
+      "company": "JPM",
+      "flag": "Capex grew faster than revenue",
+      "triggered": "not applicable",
+      "numbers": "no capex reported (bank)",
+      "quote": "-",
+      "source": "-",
+      "quote_found": null
+    },
+    {
+      "company": "JPM",
+      "flag": "FCF fell while net income rose",
+      "triggered": "not applicable",
+      "numbers": "no capex reported (bank)",
+      "quote": "-",
+      "source": "-",
+      "quote_found": null
+    }
+  ],
+  "details": {
+    "META": {
+      "figures": {
+        "revenue": {
+          "current": 200966.0,
+          "prior": 164501.0,
+          "line_item": "Revenue"
+        },
+        "net_income": {
+          "current": 60458.0,
+          "prior": 62360.0,
+          "line_item": "Net income"
+        },
+        "capital_expenditure": {
+          "current": 69691.0,
+          "prior": 37256.0,
+          "line_item": "Purchases of property and equipment"
+        },
+        "free_cash_flow": {
+          "current": 46109.0,
+          "prior": 54072.0,
+          "line_item": "Operating cash flow - capital expenditure = 115,800 - 69,691"
+        },
+        "fiscal_years": {
+          "current": "FY2025",
+          "prior": "FY2024"
+        }
+      },
+      "server_life": {
+        "changed": true,
+        "changes": [
+          {
+            "assets": "Most servers and network assets",
+            "old_useful_life": null,
+            "new_useful_life": "5.5 years",
+            "effective_date": "January 1, 2025",
+            "disclosed_profit_impact": "reduction in depreciation expense of $2.92 billion and an increase in net income of $2.59 billion, or $1.00 per diluted share, for the year ended December 31, 2025",
+            "quote": "Based on the servers and network assets placed in service as of December 31, 2024, the financial impact of this change in estimate included a reduction in depreciation expense of $2.92 billion and an increase in net income of $2.59 billion, or $1.00 per diluted share, for the year ended December 31, 2025.",
+            "source": "FY2025 10-K, Note 1. Summary of Significant Accounting Policies"
+          }
+        ],
+        "no_change_quote": null,
+        "no_change_source": null
+      },
+      "tool_calls": [
+        {
+          "tool": "capex_vs_revenue",
+          "inputs": {
+            "capex_current": 69691.0,
+            "capex_prior": 37256.0,
+            "revenue_current": 200966.0,
+            "revenue_prior": 164501.0
+          },
+          "result": {
+            "triggered": true,
+            "capex_growth_pct": 87.1,
+            "revenue_growth_pct": 22.2
+          }
+        },
+        {
+          "tool": "cash_vs_profit",
+          "inputs": {
+            "fcf_current": 46109.0,
+            "fcf_prior": 54072.0,
+            "net_income_current": 60458.0,
+            "net_income_prior": 62360.0
+          },
+          "result": {
+            "triggered": false,
+            "fcf_change": -7963,
+            "net_income_change": -1902
+          }
+        }
+      ]
+    },
+    "AMZN": {
+      "figures": {
+        "revenue": {
+          "current": 716924.0,
+          "prior": 637959.0,
+          "line_item": "Total net sales"
+        },
+        "net_income": {
+          "current": 77670.0,
+          "prior": 59248.0,
+          "line_item": "Net income"
+        },
+        "capital_expenditure": {
+          "current": 131819.0,
+          "prior": 82999.0,
+          "line_item": "Purchases of property and equipment"
+        },
+        "free_cash_flow": {
+          "current": 7695.0,
+          "prior": 32878.0,
+          "line_item": "Operating cash flow - capital expenditure = 139,514 - 131,819"
+        },
+        "fiscal_years": {
+          "current": "FY2025",
+          "prior": "FY2024"
+        }
+      },
+      "server_life": {
+        "changed": true,
+        "changes": [
+          {
+            "assets": "A subset of servers and networking equipment",
+            "old_useful_life": "six years",
+            "new_useful_life": "five years",
+            "effective_date": "January 1, 2025",
+            "disclosed_profit_impact": "increase in depreciation and amortization expense of $1.4 billion and a reduction in net income of $1.0 billion, or $0.10 per basic share and $0.10 per diluted share",
+            "quote": "Effective January 1, 2025 we changed our estimate of the useful lives of a subset of our servers and networking equipment from six years to five years.",
+            "source": "FY2025 10-K, Note 1 \u2014 DESCRIPTION OF BUSINESS, ACCOUNTING POLICIES, AND SUPPLEMENTAL DISCLOSURES"
+          },
+          {
+            "assets": "Servers",
+            "old_useful_life": "five years",
+            "new_useful_life": "six years",
+            "effective_date": "January 1, 2024",
+            "disclosed_profit_impact": "reduction in depreciation and amortization expense of $3.2 billion and a benefit to net income of $2.5 billion, or $0.23 per basic share and $0.23 per diluted share",
+            "quote": "We had previously increased the useful life of our servers from five years to six years effective January 1, 2024.",
+            "source": "FY2024 10-K, Note 1 \u2014 DESCRIPTION OF BUSINESS, ACCOUNTING POLICIES, AND SUPPLEMENTAL DISCLOSURES"
+          }
+        ],
+        "no_change_quote": null,
+        "no_change_source": null
+      },
+      "tool_calls": [
+        {
+          "tool": "capex_vs_revenue",
+          "inputs": {
+            "capex_current": 131819.0,
+            "capex_prior": 82999.0,
+            "revenue_current": 716924.0,
+            "revenue_prior": 637959.0
+          },
+          "result": {
+            "triggered": true,
+            "capex_growth_pct": 58.8,
+            "revenue_growth_pct": 12.4
+          }
+        },
+        {
+          "tool": "cash_vs_profit",
+          "inputs": {
+            "fcf_current": 7695.0,
+            "fcf_prior": 32878.0,
+            "net_income_current": 77670.0,
+            "net_income_prior": 59248.0
+          },
+          "result": {
+            "triggered": true,
+            "fcf_change": -25183,
+            "net_income_change": 18422
+          }
+        }
+      ]
+    },
+    "MSFT": {
+      "figures": {
+        "revenue": {
+          "current": 331839.0,
+          "prior": 281724.0,
+          "line_item": "Total revenue"
+        },
+        "net_income": {
+          "current": 133749.0,
+          "prior": 101832.0,
+          "line_item": "Net income"
+        },
+        "capital_expenditure": {
+          "current": 115948.0,
+          "prior": 64551.0,
+          "line_item": "Additions to property and equipment"
+        },
+        "free_cash_flow": {
+          "current": 66987.0,
+          "prior": 71611.0,
+          "line_item": "Net cash from operations - Additions to property and equipment = 182,935 - 115,948"
+        },
+        "fiscal_years": {
+          "current": "FY2026",
+          "prior": "FY2025"
+        }
+      },
+      "server_life": {
+        "changed": false,
+        "changes": [],
+        "no_change_quote": "The estimated useful lives of our property and equipment are generally as follows: software developed or acquired for internal use, three years; servers and network equipment, two to six years; buildings and improvements, five to 15 years; leasehold improvements, three to 15 years; and furniture and equipment, one to 10 years.",
+        "no_change_source": "FY2026 10-K, NOTE 1 \u2014 ACCOUNTING POLICIES"
+      },
+      "tool_calls": [
+        {
+          "tool": "capex_vs_revenue",
+          "inputs": {
+            "capex_current": 115948.0,
+            "capex_prior": 64551.0,
+            "revenue_current": 331839.0,
+            "revenue_prior": 281724.0
+          },
+          "result": {
+            "triggered": true,
+            "capex_growth_pct": 79.6,
+            "revenue_growth_pct": 17.8
+          }
+        },
+        {
+          "tool": "cash_vs_profit",
+          "inputs": {
+            "fcf_current": 66987.0,
+            "fcf_prior": 71611.0,
+            "net_income_current": 133749.0,
+            "net_income_prior": 101832.0
+          },
+          "result": {
+            "triggered": true,
+            "fcf_change": -4624,
+            "net_income_change": 31917
+          }
+        }
+      ]
+    },
+    "JPM": {
+      "figures": {
+        "revenue": {
+          "current": 182447.0,
+          "prior": 177556.0,
+          "line_item": "Total net revenue"
+        },
+        "net_income": {
+          "current": 57048.0,
+          "prior": 58471.0,
+          "line_item": "Net income"
+        },
+        "capital_expenditure": {
+          "current": null,
+          "prior": null,
+          "line_item": "No purchases of property and equipment line in investing activities"
+        },
+        "free_cash_flow": {
+          "current": null,
+          "prior": null,
+          "line_item": "Capital expenditure not reported, so free cash flow cannot be computed"
+        },
+        "fiscal_years": {
+          "current": "FY2025",
+          "prior": "FY2024"
+        }
+      },
+      "server_life": {
+        "changed": false,
+        "changes": [],
+        "no_change_quote": "The estimated useful lives range from 10 to 50 years for buildings and leasehold improvements, and 3 to 10 years for internal-use software and furniture and equipment.",
+        "no_change_source": "FY2025 10-K, Note 16 \u2013 Premises and equipment"
+      },
+      "tool_calls": []
+    }
+  }
+}

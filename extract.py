@@ -194,7 +194,7 @@ def main():
             xbrl = "none" if expected is None else f"{expected / 1e6:,.0f}"
             print(f"  {name:32} {shown:>12}  XBRL {xbrl:>12}  {'OK' if ok else 'MISMATCH':10} [{figure['line_item']}]")
 
-        results.append({"filing": filing, "extraction": extraction.model_dump()})
+        results.append({"filing": filing, "extraction": extraction.model_dump(), "xbrl_usd": truth})  # answer key, for the app
 
     (DATA / f"{ticker}-results.json").write_text(json.dumps(results, indent=2))
 

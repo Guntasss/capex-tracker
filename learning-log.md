@@ -40,6 +40,10 @@
 
 **Claude skill**: A folder of instructions (SKILL.md) and optional scripts that teaches Claude a task. You upload it once as a zip in the Claude app, and Claude uses it whenever a request matches, with no code or API key needed from the user.
 
+**GitHub / public repo**: GitHub hosts copies of Git repositories online. A public repo can be read by anyone, including every file and every past commit, so secrets must never have been committed, not just deleted later.
+
+**Streamlit Community Cloud**: Streamlit's free hosting. It runs `app.py` straight from a GitHub repo, so the app must work from the files in the repo alone.
+
 **JSON / structured output**: JSON is a simple text format for data that code can read. We give Claude a fixed template (the fields we want), and the API makes sure the reply fits it exactly.
 
 **Free cash flow**: Cash left over after paying for new buildings and equipment. Here it's operating cash flow minus capex, the simple definition (Meta's own also subtracts finance lease payments).
@@ -81,3 +85,9 @@ Found after launch: Streamlit listened on the whole network and sent usage stati
 
 **2026-12-20: Red-flag checks as a Claude skill.** `skill/capex-red-flags/` holds a short SKILL.md plus `scripts/flags.py`, which does the capex and cash-flow arithmetic, so an analyst can upload a 10-K in the Claude app and get the same three flags as a table. Zipped as `capex-red-flags.zip` for upload (the zip isn't saved in Git; rebuild it from the folder).
 Tested the script on all four companies' saved figures: same answers as `redflags.py`, including "not applicable" for JPMorgan. Not yet tried inside the Claude app itself.
+
+**2026-12-20: Prepared for a public GitHub repo.** The app used to rebuild the XBRL answer key from the large companyfacts files; now `extract.py` saves the answer key inside each results file, and the app reads only those small files (no API key, no raw filings). `.gitignore` now keeps out only the raw 10-Ks, companyfacts files and the app log, which held this Mac's network addresses. Added README.md.
+Tested by copying only the files Git would publish into a separate folder and running the app there with no key: same results. Secret scan of those files and all past commits found no keys, tokens or private addresses; the only personal detail is the author email Git stamps on every commit. Broke: the "localhost only" Streamlit setting would block Streamlit Cloud, so it moved into the local start command.
+
+**2026-12-20: Polished the app for recruiters.** Renamed it "AI Capex Tracker". The Overview now opens with the key finding (capex grew about 4–5x as fast as revenue at Meta, Amazon and Microsoft), a bar chart, the stat tiles, a red-flag grid and a short "How it works" with limitations. Test cases became a table with one "What broke" box. Added a footer, a plain blue theme, and hid the Deploy and Rerun buttons from viewers.
+The chart reads the growth rates the Python tool already calculated, so no numbers are retyped. Also told Git to ignore exported Claude Code chats, which contain the whole conversation.

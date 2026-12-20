@@ -1,0 +1,128 @@
+[
+  {
+    "filing": {
+      "accession": "0001628280-26-003942",
+      "period_end": "2025-12-31",
+      "filed": "2026-01-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+      "file": "data/META-10k-2025-12-31.htm"
+    },
+    "extraction": {
+      "fiscal_year_end": "December 31, 2025",
+      "revenue": {
+        "value_usd_millions": 200966.0,
+        "statement": "Income Statement",
+        "line_item": "Revenue",
+        "period": "Year Ended December 31, 2025"
+      },
+      "operating_income": {
+        "value_usd_millions": 83276.0,
+        "statement": "Income Statement",
+        "line_item": "Income from operations",
+        "period": "Year Ended December 31, 2025"
+      },
+      "net_income": {
+        "value_usd_millions": 60458.0,
+        "statement": "Income Statement",
+        "line_item": "Net income",
+        "period": "Year Ended December 31, 2025"
+      },
+      "capital_expenditure": {
+        "value_usd_millions": 69691.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Purchases of property and equipment",
+        "period": "Year Ended December 31, 2025"
+      },
+      "depreciation_and_amortization": {
+        "value_usd_millions": 18616.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Depreciation and amortization",
+        "period": "Year Ended December 31, 2025"
+      },
+      "operating_cash_flow": {
+        "value_usd_millions": 115800.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Net cash provided by operating activities",
+        "period": "Year Ended December 31, 2025"
+      },
+      "free_cash_flow": {
+        "value_usd_millions": 46109.0,
+        "statement": "Computed",
+        "line_item": "Operating cash flow - capital expenditure = 115,800 - 69,691",
+        "period": "Year Ended December 31, 2025"
+      }
+    },
+    "xbrl_usd": {
+      "revenue": 200966000000,
+      "operating_income": 83276000000,
+      "net_income": 60458000000,
+      "capital_expenditure": 69691000000,
+      "depreciation_and_amortization": 18616000000,
+      "operating_cash_flow": 115800000000,
+      "free_cash_flow": 46109000000
+    }
+  },
+  {
+    "filing": {
+      "accession": "0001326801-25-000017",
+      "period_end": "2024-12-31",
+      "filed": "2025-01-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "file": "data/META-10k-2024-12-31.htm"
+    },
+    "extraction": {
+      "fiscal_year_end": "December 31, 2024",
+      "revenue": {
+        "value_usd_millions": 164501.0,
+        "statement": "Income Statement",
+        "line_item": "Revenue",
+        "period": "Year Ended December 31, 2024"
+      },
+      "operating_income": {
+        "value_usd_millions": 69380.0,
+        "statement": "Income Statement",
+        "line_item": "Income from operations",
+        "period": "Year Ended December 31, 2024"
+      },
+      "net_income": {
+        "value_usd_millions": 62360.0,
+        "statement": "Income Statement",
+        "line_item": "Net income",
+        "period": "Year Ended December 31, 2024"
+      },
+      "capital_expenditure": {
+        "value_usd_millions": 37256.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Purchases of property and equipment",
+        "period": "Year Ended December 31, 2024"
+      },
+      "depreciation_and_amortization": {
+        "value_usd_millions": 15498.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Depreciation and amortization",
+        "period": "Year Ended December 31, 2024"
+      },
+      "operating_cash_flow": {
+        "value_usd_millions": 91328.0,
+        "statement": "Cash Flow Statement",
+        "line_item": "Net cash provided by operating activities",
+        "period": "Year Ended December 31, 2024"
+      },
+      "free_cash_flow": {
+        "value_usd_millions": 54072.0,
+        "statement": "Computed",
+        "line_item": "Operating cash flow - capital expenditure = 91,328 - 37,256",
+        "period": "Year Ended December 31, 2024"
+      }
+    },
+    "xbrl_usd": {
+      "revenue": 164501000000,
+      "operating_income": 69380000000,
+      "net_income": 62360000000,
+      "capital_expenditure": 37256000000,
+      "depreciation_and_amortization": 15498000000,
+      "operating_cash_flow": 91328000000,
+      "free_cash_flow": 54072000000
+    }
+  }
+]

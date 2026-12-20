@@ -14,8 +14,16 @@ __pycache__/
 # Personal Claude Code settings
 .claude/settings.local.json
 
-# Downloaded SEC data and run results
-data/
+# Large raw SEC downloads (re-download with download.py). The small results files in data/ are kept.
+data/*.htm
+data/*.txt
+data/*-companyfacts.json
+
+# Local app log (contains this machine's network addresses)
+data/*.log
 
 # Built skill package (rebuild from skill/)
 capex-red-flags.zip
+
+# Claude Code conversation exports (contain the whole chat)
+/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.txt

@@ -1,12 +1,15 @@
-"""Local Streamlit app showing the saved extraction results and red flags. Makes no API calls.
+"""Streamlit app showing the saved extraction results and red flags.
+It reads only the small saved files in data/ (results, answer key, red flags): no API key, no API calls, no raw filings.
 Run: streamlit run app.py"""
 
 import json
+from pathlib import Path
 
+import altair as alt
 import pandas as pd
 import streamlit as st
 
-from extract import DATA, XBRL_CONCEPTS, xbrl_value
+DATA = Path(__file__).parent / "data"
 
 TICKERS = ["META", "AMZN", "MSFT", "JPM"]
 NAMES = {"META": "Meta Platforms", "AMZN": "Amazon", "MSFT": "Microsoft", "JPM": "JPMorgan Chase"}
@@ -17,20 +20,19 @@ LABELS = {
 }
 # Costs printed by the last runs on 2026-12-20, used until a re-run saves them to data/ (extract.py and redflags.py now do).
 RECORDED_COSTS = {"META": 0.0477, "AMZN": 0.0466, "MSFT": 0.0460, "JPM": 0.0509, "redflags": 0.1620}
+GITHUB_URL = "https://github.com/YOUR-GITHUB-USERNAME/capex-tracker"  # placeholder: replace after pushing to GitHub
+FLAGS = ["Server useful-life change", "Capex grew faster than revenue", "FCF fell while net income rose"]
+ACCENT, GREY = "#2F5D8A", "#B8C2CC"
 
 
-# ---------- Load saved results and score them against XBRL (same rules as extract.py) ----------
+# ---------- Load saved results and score them against the saved XBRL answer key (same rules as extract.py) ----------
 
 @st.cache_data
 def load_company(ticker: str) -> list[dict]:
     results = json.loads((DATA / f"{ticker}-results.json").read_text())
-    facts = json.loads((DATA / f"{ticker}-companyfacts.json").read_text())
     rows = []
     for r in results:
-        filing, extraction = r["filing"], r["extraction"]
-        truth = {k: xbrl_value(facts, c, filing["accession"], filing["period_end"]) for k, c in XBRL_CONCEPTS.items()}
-        if truth["operating_cash_flow"] is not None and truth["capital_expenditure"] is not None:
-            truth["free_cash_flow"] = truth["operating_cash_flow"] - truth["capital_expenditure"]
+        filing, extraction, truth = r["filing"], r["extraction"], r["xbrl_usd"]
         for name, label in LABELS.items():
             fig, expected = extraction[name], truth.get(name)
             value = fig["value_usd_millions"]
@@ -70,17 +72,62 @@ def cost(name: str) -> float:
     return RECORDED_COSTS[name]
 
 
+def growth_rates() -> pd.DataFrame:
+    """Capex and revenue growth as calculated by the capex_vs_revenue tool in redflags.py (not recomputed here)."""
+    rows = []
+    for ticker, d in load_redflags().get("details", {}).items():
+        for call in d.get("tool_calls", []):
+            if call["tool"] == "capex_vs_revenue" and call["result"].get("capex_growth_pct") is not None:
+                rows.append({"Company": ticker, "Measure": "Capex growth", "Growth (%)": call["result"]["capex_growth_pct"]})
+                rows.append({"Company": ticker, "Measure": "Revenue growth", "Growth (%)": call["result"]["revenue_growth_pct"]})
+    return pd.DataFrame(rows)
+
+
+def flag_grid() -> pd.DataFrame:
+    """One row per company, one column per flag. Amazon has two server-life rows (two changes); either one counts."""
+    grid = {t: {} for t in TICKERS}
+    for r in load_redflags()["table"]:
+        cell = grid[r["company"]].get(r["flag"])
+        grid[r["company"]][r["flag"]] = "yes" if "yes" in (cell, r["triggered"]) else r["triggered"]
+    return pd.DataFrame.from_dict(grid, orient="index")[FLAGS].rename_axis("Company")
+
+
+def shade(value: str) -> str:
+    colours = {"yes": "#F2E4CC", "no": "#E3EDE6", "not applicable": "#EEEFF1"}  # muted amber / green / grey
+    return f"background-color: {colours.get(value, 'white')}; color: #1F2933"
+
+
 # ---------- Pages ----------
 
 def overview():
-    st.title("10-K financial data extractor")
-    st.write(
-        "This tool downloads a company's two most recent 10-K annual reports from SEC EDGAR, cuts out the income "
-        "statement and cash flow statement, and asks Claude Opus 5.5 to extract seven figures with a source for each. "
-        "Every figure is checked against the company's own XBRL data filed with the SEC. It then checks three red "
-        "flags: a change in how long servers are assumed to last, capex growing faster than revenue, and free cash "
-        "flow falling while net income rises. The calculations are done by Python, not by the model."
+    rates = growth_rates()
+    capex = rates[rates["Measure"] == "Capex growth"].set_index("Company")["Growth (%)"]
+    revenue = rates[rates["Measure"] == "Revenue growth"].set_index("Company")["Growth (%)"]
+    multiple = capex / revenue
+    st.markdown(
+        f"#### In their latest fiscal year, Meta, Amazon and Microsoft grew capital expenditure about "
+        f"{multiple.min():.0f} to {multiple.max():.0f} times as fast as revenue "
+        f"({capex.min():.0f}–{capex.max():.0f}% vs {revenue.min():.0f}–{revenue.max():.0f}%)."
     )
+
+    chart = (
+        alt.Chart(rates)
+        .mark_bar()
+        .encode(
+            x=alt.X("Company:N", title=None, sort=["META", "AMZN", "MSFT"], axis=alt.Axis(labelAngle=0)),
+            xOffset=alt.XOffset("Measure:N", sort=["Capex growth", "Revenue growth"]),
+            y=alt.Y("Growth (%):Q", title="Year-over-year growth (%)"),
+            color=alt.Color("Measure:N", scale=alt.Scale(domain=["Capex growth", "Revenue growth"], range=[ACCENT, GREY]),
+                            legend=alt.Legend(title=None, orient="top")),
+            tooltip=["Company", "Measure", alt.Tooltip("Growth (%):Q", format=".1f")],
+        )
+        .properties(height=320)
+    )
+    labels = chart.mark_text(dy=-8, fontSize=12, color="#1F2933").encode(text=alt.Text("Growth (%):Q", format=".0f"))
+    st.altair_chart(chart + labels, width="stretch")
+    st.caption("Growth is the latest fiscal year against the one before, from the cash flow and income statements. "
+               "JPMorgan is left out: as a bank it reports no capex line.")
+
     rows = [r for t in TICKERS for r in load_company(t)]
     checked = [r for r in rows if r["Result"] != "Unverified"]
     matched = sum(r["Result"].startswith("Match") for r in checked)
@@ -88,18 +135,33 @@ def overview():
 
     c1, c2, c3 = st.columns(3)
     c1.metric("Companies tested", len(TICKERS))
-    c2.metric("Extraction accuracy", f"{100 * matched / len(checked):.0f}%", f"{matched} of {len(checked)} checked figures",
-              delta_color="off")
+    c2.metric("Extraction accuracy", f"{matched}/{len(checked)}", "figures matched the SEC's XBRL data", delta_color="off")
     c3.metric("Claude API cost per company", f"${per_company:.2f}", "2 years of figures + red flags", delta_color="off")
     unverified = len(rows) - len(checked)
     st.caption(f"{unverified} figures had no XBRL value to check against (Microsoft's D&A uses a company-specific tag) "
                "and are left out of the accuracy figure. Free cash flow is operating cash flow minus capex, "
                "checked against the same calculation on XBRL data.")
 
+    st.subheader("Red flags")
+    st.dataframe(flag_grid().style.map(shade), width="stretch")
+    st.caption("Server useful-life change: did the company change how long it assumes servers last (which changes "
+               "depreciation and profit)? See Company view for the quoted evidence.")
+
+    st.subheader("How it works")
+    st.markdown(
+        "1. **Download** the two most recent 10-K filings and the XBRL data from SEC EDGAR.\n"
+        "2. **Claude extracts** seven figures from the income and cash flow statements, citing the line and column for each.\n"
+        "3. **Python checks** every figure against the XBRL data and computes the red flags (Claude calls Python "
+        "functions for the arithmetic).\n"
+        "4. **Results are shown** here, from saved files: this page makes no API calls."
+    )
+    st.markdown("**Limitations:** two fiscal years and four companies so far, and the red flags have no answer key: "
+                "they are checked by hand against the quoted text.")
+
 
 def company_view():
     ticker = st.selectbox("Company", TICKERS, format_func=lambda t: f"{t} ({NAMES[t]})")
-    st.header(NAMES[ticker])
+    st.subheader(NAMES[ticker])
 
     st.subheader("Extracted figures vs XBRL answer key")
     df = pd.DataFrame(load_company(ticker))
@@ -169,16 +231,29 @@ TEST_CASES = [
 
 
 def test_cases():
-    st.title("Test cases")
+    st.subheader("Test cases")
     st.write("Each company was chosen to break something the previous one didn't. Every failure so far was in our "
              "own code for finding and cleaning the text, not in Claude's reading of it.")
-    for case in TEST_CASES:
-        st.subheader(case["company"])
-        st.markdown(f"**What made it hard:** {case['hard']}")
-        st.markdown(f"**Result:** {case['result']}")
-        st.markdown(f"**What we fixed:** {case['fixed']}")
+    table = pd.DataFrame(TEST_CASES).rename(columns={
+        "company": "Company", "hard": "What made it hard", "result": "Result", "fixed": "What we fixed"})
+    st.table(table.set_index("Company"))
+    with st.container(border=True):
+        st.markdown("**What broke: the page-break bug.** Amazon's 2024 10-K splits the paragraph about its server "
+                    "useful-life change across a page break, with the page number and header in between. The red-flag "
+                    "check only saw the first half, so Claude said the profit impact was \"not disclosed\", which was "
+                    "wrong: the $2.5 billion figure was on the next page. The fix rejoins paragraphs across page "
+                    "breaks before Claude sees them.")
 
 
-st.set_page_config(page_title="10-K extractor", layout="wide")
+def footer():
+    st.divider()
+    st.caption(f"Built by Guntas Singh · INSEAD MBA '27 · Built with Claude Code and Claude Opus 5.5 · "
+               f"Data from public SEC filings · Not investment advice · [GitHub]({GITHUB_URL})")
+
+
+st.set_page_config(page_title="AI Capex Tracker", layout="wide")
 page = st.sidebar.radio("Page", ["Overview", "Company view", "Test cases"])
+st.title("AI Capex Tracker")
+st.markdown("Reading Big Tech's 10-K filings with Claude: extraction, accuracy checks and red flags")
 {"Overview": overview, "Company view": company_view, "Test cases": test_cases}[page]()
+footer()

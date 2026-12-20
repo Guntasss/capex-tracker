@@ -1,0 +1,16 @@
+[
+  {
+    "accession": "0001193125-26-323660",
+    "period_end": "2026-06-30",
+    "filed": "2026-07-29",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm",
+    "file": "data/MSFT-10k-2026-06-30.htm"
+  },
+  {
+    "accession": "0000950170-25-100235",
+    "period_end": "2025-06-30",
+    "filed": "2025-07-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+    "file": "data/MSFT-10k-2025-06-30.htm"
+  }
+]
