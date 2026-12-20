@@ -1,0 +1,7 @@
+# Keep the app private to this Mac and stop Streamlit sending usage statistics.
+[server]
+address = "localhost"
+headless = true
+
+[browser]
+gatherUsageStats = false

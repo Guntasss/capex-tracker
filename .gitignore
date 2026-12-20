@@ -16,3 +16,6 @@ __pycache__/
 
 # Downloaded SEC data and run results
 data/
+
+# Built skill package (rebuild from skill/)
+capex-red-flags.zip

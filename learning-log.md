@@ -38,6 +38,8 @@
 
 **Streamlit**: A Python library that turns a script into a web page you open in your browser. The app runs on your Mac only (at localhost), so nothing is published.
 
+**Claude skill**: A folder of instructions (SKILL.md) and optional scripts that teaches Claude a task. You upload it once as a zip in the Claude app, and Claude uses it whenever a request matches, with no code or API key needed from the user.
+
 **JSON / structured output**: JSON is a simple text format for data that code can read. We give Claude a fixed template (the fields we want), and the API makes sure the reply fits it exactly.
 
 **Free cash flow**: Cash left over after paying for new buildings and equipment. Here it's operating cash flow minus capex, the simple definition (Meta's own also subtracts finance lease payments).
@@ -75,3 +77,7 @@ Re-run after the fix: Amazon's 2024 impact now shows correctly (−$3.2B depreci
 
 **2026-12-20: Streamlit app.** `app.py` shows the saved results in the browser: an overview with headline stats, a company view (figures next to the XBRL answer key, then red flags with quotes), and the test cases. It reads only saved files and makes no API calls.
 The run costs weren't saved anywhere (only printed), so `extract.py` and `redflags.py` now save them; until they're re-run the app uses the printed figures. Tested every page in Streamlit's test mode before opening it.
+Found after launch: Streamlit listened on the whole network and sent usage statistics by default. Added `.streamlit/config.toml` so it only listens on this Mac (localhost) and sends nothing.
+
+**2026-12-20: Red-flag checks as a Claude skill.** `skill/capex-red-flags/` holds a short SKILL.md plus `scripts/flags.py`, which does the capex and cash-flow arithmetic, so an analyst can upload a 10-K in the Claude app and get the same three flags as a table. Zipped as `capex-red-flags.zip` for upload (the zip isn't saved in Git; rebuild it from the folder).
+Tested the script on all four companies' saved figures: same answers as `redflags.py`, including "not applicable" for JPMorgan. Not yet tried inside the Claude app itself.

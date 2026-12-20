@@ -90,7 +90,7 @@ def overview():
     c1.metric("Companies tested", len(TICKERS))
     c2.metric("Extraction accuracy", f"{100 * matched / len(checked):.0f}%", f"{matched} of {len(checked)} checked figures",
               delta_color="off")
-    c3.metric("Average cost per company report", f"${per_company:.2f}", "2 years of figures + red flags", delta_color="off")
+    c3.metric("Claude API cost per company", f"${per_company:.2f}", "2 years of figures + red flags", delta_color="off")
     unverified = len(rows) - len(checked)
     st.caption(f"{unverified} figures had no XBRL value to check against (Microsoft's D&A uses a company-specific tag) "
                "and are left out of the accuracy figure. Free cash flow is operating cash flow minus capex, "
