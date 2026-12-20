@@ -20,7 +20,7 @@ LABELS = {
 }
 # Costs printed by the last runs on 2026-12-20, used until a re-run saves them to data/ (extract.py and redflags.py now do).
 RECORDED_COSTS = {"META": 0.0477, "AMZN": 0.0466, "MSFT": 0.0460, "JPM": 0.0509, "redflags": 0.1620}
-GITHUB_URL = "https://github.com/YOUR-GITHUB-USERNAME/capex-tracker"  # placeholder: replace after pushing to GitHub
+GITHUB_URL = "https://github.com/Guntasss/capex-tracker"
 FLAGS = ["Server useful-life change", "Capex grew faster than revenue", "FCF fell while net income rose"]
 ACCENT, GREY = "#2F5D8A", "#B8C2CC"
 
