@@ -1,0 +1,4 @@
+# Everything above, plus what the data scripts need (download.py, extract.py, redflags.py, test_claude.py).
+-r requirements.txt
+anthropic
+python-dotenv

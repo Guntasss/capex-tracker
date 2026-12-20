@@ -38,11 +38,11 @@ Each company was picked to break something the previous one didn't. Every failur
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt   # just the app
 streamlit run app.py --server.address localhost  # shows saved results, no API key needed
 ```
 
-To re-run the pipeline, put `ANTHROPIC_API_KEY=...` and `SEC_USER_AGENT=your-app your-email` in a `.env` file, then:
+To re-run the pipeline, install `pip install -r requirements-pipeline.txt`, put `ANTHROPIC_API_KEY=...` and `SEC_USER_AGENT=your-app your-email` in a `.env` file, then:
 
 ```bash
 python download.py META    # free; META, AMZN, MSFT or JPM

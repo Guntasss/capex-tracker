@@ -93,4 +93,7 @@ Tested by copying only the files Git would publish into a separate folder and ru
 The chart reads the growth rates the Python tool already calculated, so no numbers are retyped. Also told Git to ignore exported Claude Code chats, which contain the whole conversation.
 
 **2026-12-20: Published on GitHub.** Installed the GitHub CLI (`gh`), logged in, and pushed all 12 commits to a public repo: github.com/Guntasss/capex-tracker. Before pushing, rewrote every commit to use a GitHub "noreply" email instead of a personal one, and checked none was left; that's only safe before anything is public.
-`gh` warned that Git 2.39 can't mark its login token as short-lived; if a later push fails with a login error, run `gh auth refresh` (or update Git with Homebrew).
+`gh` warned that Git 2.39 couldn't handle its short-lived login token, and plain `git push` failed until `gh auth setup-git` linked Git to the `gh` login. Updated Git to 2.56 with Homebrew, which ended the warning.
+
+**2026-12-20: Ready for Streamlit Cloud.** Split the package list: `requirements.txt` is now just what the app needs (streamlit, pandas, altair, jinja2), because Streamlit Cloud installs that file; the API and `.env` packages moved to `requirements-pipeline.txt`. The settings file has no "localhost only" line, so the cloud can reach the app; local runs add `--server.address localhost`.
+Tested a fresh clone from GitHub, in a new environment with only the app packages and no `.env`: every page loaded with the same results (54/54). jinja2 is listed because the coloured red-flag grid needs it.

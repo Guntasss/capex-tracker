@@ -1,3 +1,5 @@
-anthropic
-python-dotenv
-streamlit
+# What the web app (app.py) needs. Streamlit Community Cloud installs this file.
+streamlit>=1.68
+pandas>=2.2
+altair>=6.0
+jinja2>=3.1
